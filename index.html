@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>Trzw Calculator</title>
+<style>
+:root{color-scheme:dark;--bg:#09090b;--panel:#111114;--panel2:#17171c;--line:#292930;--muted:#92929d;--text:#f5f5f7;--accent:#e3e3e8;--green:#a7e3c0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#28202a 0%,#101014 38%,var(--bg) 72%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--text);display:flex;justify-content:center;padding:48px 18px}
+.wrap{width:100%;max-width:560px}.top{display:flex;align-items:center;gap:12px;margin-bottom:34px}.mark{width:38px;height:38px;border:1px solid #45414a;border-radius:12px;display:grid;place-items:center;font-size:20px;font-weight:800;background:linear-gradient(145deg,#29242d,#111114);box-shadow:0 8px 24px #0008}.brand{font-size:15px;font-weight:750;letter-spacing:.2px}.subbrand{font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:1.4px;text-transform:uppercase}
+h1{font-size:clamp(28px,6vw,36px);letter-spacing:-1.4px;margin:0 0 8px;font-weight:750}.intro{color:var(--muted);font-size:14px;margin:0 0 26px}
+.card{background:linear-gradient(160deg,#17171c,#101014 70%);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 24px 70px #0006}
+.field{margin-bottom:20px}.label{display:block;color:#b9b9c2;font-size:12px;font-weight:650;letter-spacing:.45px;margin:0 0 9px}
+select,input{width:100%;height:52px;border:1px solid #303038;border-radius:11px;background:#0c0c10;color:var(--text);padding:0 14px;font:inherit;font-size:15px;outline:none;transition:border .18s,box-shadow .18s}
+select:focus,input:focus{border-color:#77727e;box-shadow:0 0 0 3px #aaa2b21c}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;background:#0b0b0e;border:1px solid #292930;border-radius:13px;margin-bottom:22px}
+.mode button{border:0;border-radius:9px;padding:12px 8px;background:transparent;color:#9696a0;font:inherit;font-size:13px;font-weight:650;cursor:pointer;transition:.2s}
+.mode button.active{background:#29282f;color:#fff;box-shadow:0 2px 8px #0005}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field input{font-variant-numeric:tabular-nums}
+.result{margin-top:6px;padding:20px;border:1px solid #34323b;border-radius:14px;background:linear-gradient(130deg,#211e27,#141419);text-align:center}
+.result-label{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#aaa5b1;font-weight:700}.result-value{font-size:clamp(34px,8vw,44px);font-weight:780;letter-spacing:-1.5px;margin:8px 0 4px;font-variant-numeric:tabular-nums}.result-unit{font-size:13px;color:#c0bbc6}.equation{font-size:12px;color:var(--muted);margin-top:14px}
+.note{font-size:11px;line-height:1.5;color:#777782;margin:16px 2px 0}.footer{font-size:11px;color:#686873;text-align:center;margin-top:22px}
+@media(max-width:420px){body{padding:28px 14px}.card{padding:17px}.grid{gap:10px}.field{margin-bottom:17px}.mode button{font-size:12px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div class="mark">T</div><div><div class="brand">Trzw Calculator</div><div class="subbrand">Trading tools</div></div></header>
+  <h1>Risk, made simple.</h1>
+  <p class="intro">Convert dollars to points, or points to dollars.</p>
+  <section class="card" aria-label="Trading calculator">
+    <div class="field">
+      <label class="label" for="instrument">INSTRUMENT</label>
+      <select id="instrument">
+        <optgroup label="Nasdaq">
+          <option value="2">MNQ — Micro Nasdaq</option><option value="20">NQ — E-mini Nasdaq</option>
+        </optgroup>
+        <optgroup label="S&amp;P 500">
+          <option value="5">MES — Micro S&amp;P 500</option><option value="50">ES — E-mini S&amp;P 500</option>
+        </optgroup>
+        <optgroup label="Russell 2000">
+          <option value="5">M2K — Micro Russell 2000</option><option value="50">RTY — E-mini Russell 2000</option>
+        </optgroup>
+        <optgroup label="Dow">
+          <option value="0.5">MYM — Micro Dow</option><option value="5">YM — E-mini Dow</option>
+        </optgroup>
+        <optgroup label="Gold">
+          <option value="10">MGC — Micro Gold</option><option value="100">GC — Gold</option>
+        </optgroup>
+        <optgroup label="Crude Oil">
+          <option value="100">MCL — Micro Crude Oil</option><option value="1000">CL — Crude Oil</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="field">
+      <span class="label">CALCULATION</span>
+      <div class="mode" role="tablist" aria-label="Calculation type">
+        <button id="dollarsMode" class="active" type="button" role="tab" aria-selected="true">Dollars → Points</button>
+        <button id="pointsMode" type="button" role="tab" aria-selected="false">Points → Dollars</button>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label class="label" for="contracts">CONTRACTS</label>
+        <input id="contracts" type="number" min="1" step="1" value="2" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label class="label" id="amountLabel" for="amount">DOLLARS ($)</label>
+        <input id="amount" type="number" min="0" step="any" value="100" inputmode="decimal">
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="result-label" id="resultLabel">RESULT</div>
+      <div class="result-value" id="resultValue">25</div>
+      <div class="result-unit" id="resultUnit">Points</div>
+      <div class="equation" id="equation">$100 ÷ (2 contracts × $2 per point)</div>
+    </div>
+    <p class="note">Calculations use the instrument's standard point value. Trading fees and commissions are not included.</p>
+  </section>
+  <div class="footer">TRZW · KEEP IT CLEAR.</div>
+</main>
+<script>
+(() => {
+  const instrument = document.getElementById('instrument');
+  const contracts = document.getElementById('contracts');
+  const amount = document.getElementById('amount');
+  const amountLabel = document.getElementById('amountLabel');
+  const resultValue = document.getElementById('resultValue');
+  const resultUnit = document.getElementById('resultUnit');
+  const equation = document.getElementById('equation');
+  const dollarsMode = document.getElementById('dollarsMode');
+  const pointsMode = document.getElementById('pointsMode');
+  let mode = 'dollars';
+  const fmt = n => new Intl.NumberFormat('en-US',{maximumFractionDigits:4}).format(n);
+  function calculate(){
+    const count = Number(contracts.value);
+    const value = Number(amount.value);
+    const perPoint = Number(instrument.value);
+    if (!Number.isFinite(count) || count <= 0 || !Number.isFinite(value) || value < 0) {
+      resultValue.textContent = '—'; equation.textContent = 'Enter valid positive values.'; return;
+    }
+    const totalPerPoint = count * perPoint;
+    if(mode === 'dollars'){
+      const points = value / totalPerPoint;
+      resultValue.textContent = fmt(points);
+      resultUnit.textContent = 'Points';
+      equation.textContent = '$' + fmt(value) + ' ÷ (' + fmt(count) + ' contracts × $' + fmt(perPoint) + ' per point)';
+    } else {
+      const dollars = value * totalPerPoint;
+      resultValue.textContent = '$' + fmt(dollars);
+      resultUnit.textContent = 'Dollars';
+      equation.textContent = fmt(value) + ' points × ' + fmt(count) + ' contracts × $' + fmt(perPoint) + ' per point';
+    }
+  }
+  function setMode(next){
+    mode = next;
+    const isDollars = mode === 'dollars';
+    dollarsMode.classList.toggle('active',isDollars);
+    pointsMode.classList.toggle('active',!isDollars);
+    dollarsMode.setAttribute('aria-selected',String(isDollars));
+    pointsMode.setAttribute('aria-selected',String(!isDollars));
+    amountLabel.textContent = isDollars ? 'DOLLARS ($)' : 'POINTS';
+    amount.value = isDollars ? '100' : '50';
+    calculate();
+  }
+  dollarsMode.addEventListener('click',()=>setMode('dollars'));
+  pointsMode.addEventListener('click',()=>setMode('points'));
+  [instrument,contracts,amount].forEach(el=>el.addEventListener('input',calculate));
+  calculate();
+})();
+</script>
+</body>
+</html>
