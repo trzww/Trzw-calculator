@@ -22,7 +22,34 @@ select:focus,input:focus{border-color:#77727e;box-shadow:0 0 0 3px #aaa2b21c}
 .result{margin-top:6px;padding:20px;border:1px solid #34323b;border-radius:14px;background:linear-gradient(130deg,#211e27,#141419);text-align:center}
 .result-label{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#aaa5b1;font-weight:700}.result-value{font-size:clamp(34px,8vw,44px);font-weight:780;letter-spacing:-1.5px;margin:8px 0 4px;font-variant-numeric:tabular-nums}.result-unit{font-size:13px;color:#c0bbc6}.equation{font-size:12px;color:var(--muted);margin-top:14px}
 .note{font-size:11px;line-height:1.5;color:#777782;margin:16px 2px 0}.footer{font-size:11px;color:#686873;text-align:center;margin-top:22px}
-@media(max-width:420px){body{padding:28px 14px}.card{padding:17px}.grid{gap:10px}.field{margin-bottom:17px}.mode button{font-size:12px}}
+@media(max-width:600px){
+  body{padding:24px 14px;align-items:flex-start}
+  .wrap{max-width:100%;width:100%}
+  .top{margin-bottom:28px}
+  h1{font-size:clamp(27px,8vw,34px)}
+  .intro{font-size:13px;margin-bottom:22px}
+  .card{padding:18px 15px;border-radius:17px}
+  .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .field{min-width:0;margin-bottom:17px}
+  select,input{width:100%;min-width:0;height:50px;font-size:16px}
+  .mode{gap:4px;margin-bottom:20px}
+  .mode button{min-width:0;padding:12px 5px;font-size:clamp(10px,3vw,12px);white-space:normal;line-height:1.25}
+  .result{padding:18px 12px}
+  .result-value{font-size:clamp(32px,10vw,42px);overflow-wrap:anywhere}
+  .note{font-size:11px}
+}
+@media(max-width:360px){
+  body{padding:20px 10px}
+  .card{padding:15px 12px}
+  .grid{gap:8px}
+  .label{font-size:11px}
+  .brand-logo{width:42px;height:42px;flex-basis:42px}
+}
+@media(orientation:landscape) and (max-height:500px){
+  body{padding-top:14px;padding-bottom:14px}
+  .top{margin-bottom:16px}
+  .intro{margin-bottom:14px}
+}
 </style>
 </head>
 <body>
